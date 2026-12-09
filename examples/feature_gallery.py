@@ -11,8 +11,8 @@ import numpy as np
 import plotly.graph_objects as go
 
 from fcaviz import (
-    add_look_here_marker, apply_header, build_thin_plus_marker, fca_blue,
-    sample_fca_colormap, save_figure,
+    add_look_here_marker, apply_header, build_thin_plus_marker, dark_marker_edge_color,
+    fca_blue, sample_fca_colormap, save_figure,
 )
 
 OUTPUT_DIRECTORY = Path(__file__).parent / "out"
@@ -28,6 +28,8 @@ def build_multi_series_line_chart(template_name: str, show_dot: bool) -> go.Figu
         fig.add_scatter(x=years, y=series_values, mode="lines+markers", name=f"Series {i + 1}")
     fig.update_layout(template=template_name, legend=dict(x=0.02, xanchor="left"))
     fig.update_yaxes(title=None)
+    # the cycle's third colour is yellow, so the markers take black-ish edges
+    fig.update_traces(marker_line_color=dark_marker_edge_color, selector=dict(type="scatter"))
     add_look_here_marker(fig, 2027, 10 + 0.8 * np.sqrt(8))
     fig.add_scatter(x=[2024], y=[48], mode="markers", showlegend=False,
                     marker=build_thin_plus_marker(fca_blue, size=14))

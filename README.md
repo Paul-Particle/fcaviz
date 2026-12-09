@@ -37,9 +37,9 @@ released tag** (see [Releasing](#releasing) for the tag list):
 
 ```sh
 # pip — pinned to a tag
-pip install "git+https://github.com/Paul-Particle/fcaviz.git@v0.2.1"
+pip install "git+https://github.com/Paul-Particle/fcaviz.git@v0.3.0"
 # uv — pinned to a tag
-uv add "git+https://github.com/Paul-Particle/fcaviz.git@v0.2.1"
+uv add "git+https://github.com/Paul-Particle/fcaviz.git@v0.3.0"
 ```
 
 Add the `export` extra for static PNG/SVG output via `save_figure` (pulls Kaleido):
@@ -65,7 +65,7 @@ dependencies:
   - numpy
   - pip
   - pip:
-      - "fcaviz @ git+https://github.com/Paul-Particle/fcaviz.git@v0.2.1"
+      - "fcaviz @ git+https://github.com/Paul-Particle/fcaviz.git@v0.3.0"
       # for PNG/SVG export, use fcaviz[export] instead (pulls Kaleido)
 ```
 
@@ -76,8 +76,9 @@ same env — conda can overwrite pip-managed packages; put pip last.
 ## What you get
 
 - **Palette** — named brand colors (`fca_blue`, `highlight_blue`, `sand_yellow`, …),
-  the discrete `fca_colorway` (blues and greys, interleaved) and the marker cycle
-  `fca_marker_symbols`, both used by the templates.
+  the discrete `fca_colorway` (highlight blue first, see the guidance below), the
+  marker cycle `fca_marker_symbols` and the marker edge colours
+  `light_marker_edge_color` / `dark_marker_edge_color`, all used by the templates.
 - **Two profiles** — `fca_template` for standalone charts and `fca_slide_template`
   for slides (heavier lines, bigger markers and fonts). Both are registered by
   name, so `fig.update_layout(template="fca")` or `template="fca_slide"` works
@@ -90,7 +91,7 @@ same env — conda can overwrite pip-managed packages; put pip last.
   point) and `build_thin_plus_marker` (a thin, stroke-only "+").
 - **Chrome** — `apply_header` (title + subtitle + corner logo, with an optional
   leading dot via `show_dot=True`), `add_trace_label` (solid-chip legend
-  replacement; its white text needs a dark chip colour), and lower-level
+  replacement; give light chips such as `sand_yellow` a dark `font_color`), and lower-level
   `apply_dot` / `apply_logo` / `header_geometry`.
 - **`save_figure`** — writes a self-contained, **font-embedded** HTML plus a retina PNG.
 - **Helpers** — `lighten`, `contrast_shades` (stacked-bar shade ordering),
@@ -98,19 +99,33 @@ same env — conda can overwrite pip-managed packages; put pip last.
 
 ## Colour, marker and line guidance
 
-- **Blues and greys first.** The default cycle alternates blue and grey, and dark
-  and light, so successive series never suggest a gradient:
-  `fca_blue, gray, light_blue, very_dark_gray, turquois, blue_gray`. `light_blue`
-  and `turquois` are close; past about six series, prefer direct labels, small
-  multiples or grouping over more colours.
-- **`highlight_blue` is a soft highlight.** Use it to draw attention to something,
-  so it is not in the default cycle. In a busy chart, where it would not stand out
-  anyway, it may be added among the series for contrast:
-  `fig.update_layout(colorway=fca_colorway + [highlight_blue])`.
-- **One accent colour, when needed.** To mark something as good or bad, or to tell
-  two similar-looking consecutive slides apart, `green` is the usual choice;
-  `magenta_red` when something stronger is needed. Other palette colours such as
-  `sand_yellow` are not part of the default chart look.
+Colour follows emphasis, in the way The Economist colours its charts.
+
+- **`highlight_blue` comes first.** It marks the subject of the chart; what comes
+  next depends on the effect needed and on how many colours are needed.
+- **The rest is light grey.** Items of the same kind that matter much less take
+  `light_gray` or `gray`.
+- **A comparison that still matters** takes `fca_blue`, a dark grey (`dark_gray`) or
+  the darkest black-ish (`blue_black`). Greys to black can grade the items that are
+  not highlighted.
+- **A clear second item** of (nearly) equal importance takes `sand_yellow`,
+  sometimes `green`, with greys or black-ish in between for items of less interest.
+- **Red rarely.** `magenta_red` replaces yellow or green when the item has a
+  negative connotation; green to red can then fit.
+- **Bars usually take one colour.** If every bar is equally important and needs its
+  own colour: `highlight_blue, fca_blue`, a dark grey or black-ish, a light grey.
+- **Many equally important series** follow the default cycle `fca_colorway`:
+  `highlight_blue, fca_blue, sand_yellow, green, dark_gray, blue_black,
+  magenta_red`. Before reaching past four, try direct labels, small multiples,
+  marker shapes or grouping.
+- **Technology associations:** `sand_yellow` for solar, a blue for wind,
+  `magenta_red` for nuclear.
+- **Marker edges** are white (the background) or black-ish, about a quarter of the
+  marker radius thick (1 px standalone, 1.5 px on slides; the same absolute width
+  for larger markers). The templates default to white edges, which suit blues and
+  greys. When yellow (sometimes green) markers are present, use black-ish edges:
+  `fig.update_traces(marker_line_color=dark_marker_edge_color, selector=dict(type="scatter"))`.
+  Unfilled circles are fine.
 - **One continuous colormap.** Wherever a colormap is needed, use `fca_colormap`
   (the templates' default) or `sample_fca_colormap(n)`; similar-looking colormaps
   from other libraries are not a substitute, diverging data included.

@@ -51,23 +51,37 @@ gray = "#B7C1C8"
 light_blue_gray = "#BDCCD9"
 light_gray = "#D6DBDF"
 
-# Discrete trace cycle (used as the templates' `colorway`). Blues and greys
-# alternate in hue and in lightness, so successive series never read as a ramp.
-# highlight_blue is a soft highlight and stays out of the default cycle; in a busy
-# chart, where it would not stand out anyway, it may be added for contrast:
-#   fig.update_layout(colorway=fca_colorway + [highlight_blue])
+# Colour follows emphasis (Economist-style):
+# - highlight_blue is the first, main colour: the subject of the chart.
+# - The rest, items of the same kind that matter much less: a light grey (light_gray, gray).
+# - A comparison that still matters: fca_blue, a dark grey or black-ish (blue_black);
+#   greys to black can grade the items that are not highlighted.
+# - A clear second item of (nearly) equal importance: sand_yellow, sometimes green.
+# - magenta_red rarely, instead of yellow or green, for a negative connotation.
+# - Bars usually take one colour.
+# - Technology associations: sand_yellow for solar, a blue for wind, magenta_red for nuclear.
+# The colorway below is the order for many equally important series. Past four or so,
+# try direct labels, small multiples or grouping before more colours.
 fca_colorway = [
-    fca_blue,        # blue, dark
-    gray,            # grey, light
-    light_blue,      # blue, light
-    very_dark_gray,  # grey, dark
-    turquois,        # blue, light (close to light_blue; four slots apart)
-    blue_gray,       # grey, mid
+    highlight_blue,
+    fca_blue,
+    sand_yellow,
+    green,
+    dark_gray,
+    blue_black,
+    magenta_red,
 ]
 
 # Marker shapes cycled over scatter traces by both templates. Plotly's
 # triangle-up is somewhat wider than equilateral; it has no custom marker paths.
 fca_marker_symbols = ["circle", "diamond", "square", "triangle-up"]
+
+# Marker edges are white (the background) or black-ish, about a quarter of the marker
+# radius thick. The templates default to white, which suits blues and greys; when
+# yellow (sometimes green) markers are present, switch to black-ish edges:
+#   fig.update_traces(marker_line_color=dark_marker_edge_color, selector=dict(type="scatter"))
+light_marker_edge_color = "white"
+dark_marker_edge_color = blue_black
 
 # Brand font family (the embedded weights are "Titillium Web" / "...SemiBold").
 # Use this for any per-element font (annotations, legends, tick labels) that
@@ -172,7 +186,9 @@ fca_template = go.layout.Template(
                     font=dict(family="Titillium Web", size=12)),
     ),
     data=dict(scatter=[
-        go.Scatter(marker=dict(symbol=symbol_name, size=8), line=dict(width=2))
+        go.Scatter(marker=dict(symbol=symbol_name, size=8,
+                               line=dict(color=light_marker_edge_color, width=1)),
+                   line=dict(width=2))
         for symbol_name in fca_marker_symbols
     ]),
 )
@@ -511,7 +527,9 @@ fca_slide_template.layout.update(
     legend_font_size=18,
 )
 fca_slide_template.data.scatter = [
-    go.Scatter(marker=dict(symbol=symbol_name, size=12), line=dict(width=4.5))
+    go.Scatter(marker=dict(symbol=symbol_name, size=12,
+                           line=dict(color=light_marker_edge_color, width=1.5)),
+               line=dict(width=4.5))
     for symbol_name in fca_marker_symbols
 ]
 
@@ -639,14 +657,15 @@ def build_thin_plus_marker(color: str, size: float = 10, line_width: float = 1.5
 def add_trace_label(fig, text: str, color: str,
                     x: float = 0.97, y: float = 0.90,
                     xref: str = "paper", yref: str = "paper",
-                    font_size: int = 14) -> None:
-    """Add a solid-rectangle annotation label (preferred legend replacement)."""
+                    font_size: int = 14, font_color: str = "white") -> None:
+    """Add a solid-rectangle annotation label (preferred legend replacement).
+    Light chips such as sand_yellow need a dark `font_color`, e.g. blue_black."""
     fig.add_annotation(
         text=f"  {text}  ",
         x=x, y=y, xref=xref, yref=yref,
         showarrow=False, xanchor="right", yanchor="middle",
         bgcolor=color, borderpad=6, bordercolor=color,
-        font=dict(family="Titillium Web", size=font_size, color="white"),
+        font=dict(family="Titillium Web", size=font_size, color=font_color),
     )
 
 

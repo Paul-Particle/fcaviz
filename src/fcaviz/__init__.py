@@ -22,7 +22,8 @@ from .style import (
     # tokens / config
     BRAND_FONT, PLOTLY_CONFIG, SHOW_DOT, SHOW_LOGO,
     # core style objects (importing .style registers template "fca" with Plotly)
-    fca_colorway, fca_marker_symbols, fca_template, fca_slide_template, fca_colormap,
+    fca_colorway, fca_marker_symbols, light_marker_edge_color, dark_marker_edge_color,
+    fca_template, fca_slide_template, fca_colormap,
     # color helpers
     lighten, contrast_shades, sample_fca_colormap,
     # markers
@@ -32,14 +33,15 @@ from .style import (
     header_geometry, apply_dot, apply_logo, apply_header,
 )
 
-__version__ = "0.2.1"
+__version__ = "0.3.0"
 
 __all__ = [
     "fca_blue", "highlight_blue", "light_blue", "sand_yellow", "green",
     "magenta_red", "turquois", "blue_black", "very_dark_gray", "dark_gray",
     "blue_gray", "gray", "light_blue_gray", "light_gray",
     "BRAND_FONT", "PLOTLY_CONFIG", "SHOW_DOT", "SHOW_LOGO",
-    "fca_colorway", "fca_marker_symbols", "fca_template", "fca_slide_template",
+    "fca_colorway", "fca_marker_symbols", "light_marker_edge_color",
+    "dark_marker_edge_color", "fca_template", "fca_slide_template",
     "fca_colormap",
     "lighten", "contrast_shades", "sample_fca_colormap",
     "add_look_here_marker", "build_thin_plus_marker",

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0
+
+Changes the default look of existing charts: colour now follows emphasis.
+
+- **New default colour cycle.** `fca_colorway` is now `highlight_blue, fca_blue,
+  sand_yellow, green, dark_gray, blue_black, magenta_red` (was `fca_blue, gray,
+  light_blue, very_dark_gray, turquois, blue_gray`). A single series is
+  `highlight_blue`.
+- **White marker edges.** Scatter markers get a white edge of about a quarter of the
+  radius (1 px standalone, 1.5 px on slides). New `light_marker_edge_color` and
+  `dark_marker_edge_color` (black-ish, for charts with yellow markers).
+- **`add_trace_label(..., font_color=...)`** for light chips such as `sand_yellow`.
+- README and module docs describe the colour-by-emphasis rules.
+
 ## 0.2.1
 
 - **`fca_colormap` renders in colour everywhere.** Its rgb() strings are now 0-255
