@@ -1,5 +1,8 @@
 # Design guidance vs fcaviz: comparison and proposal
 
+Superseded for colour since 0.3.0: the README's colour guidance (colour follows
+emphasis) replaces the blue/grey interleaved cycle described here.
+
 Status: approved and implemented for 0.2.0 on the `dot-default-off` branch,
 with two adjustments to the original proposal: `highlight_blue` is a soft
 highlight that may join the series in busy charts (item 1), and colour usage is

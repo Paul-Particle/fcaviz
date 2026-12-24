@@ -19,6 +19,8 @@ from .style import (
     fca_blue, highlight_blue, light_blue, sand_yellow, green, magenta_red,
     turquois, blue_black, very_dark_gray, dark_gray, blue_gray, gray,
     light_blue_gray, light_gray,
+    # additions that sit with the palette (not brand colours)
+    desaturated_blue, desaturated_green, illegal_orange, illegal_violet,
     # tokens / config
     BRAND_FONT, PLOTLY_CONFIG, SHOW_DOT, SHOW_LOGO,
     # core style objects (importing .style registers template "fca" with Plotly)
@@ -33,12 +35,13 @@ from .style import (
     header_geometry, apply_dot, apply_logo, apply_header,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "fca_blue", "highlight_blue", "light_blue", "sand_yellow", "green",
     "magenta_red", "turquois", "blue_black", "very_dark_gray", "dark_gray",
     "blue_gray", "gray", "light_blue_gray", "light_gray",
+    "desaturated_blue", "desaturated_green", "illegal_orange", "illegal_violet",
     "BRAND_FONT", "PLOTLY_CONFIG", "SHOW_DOT", "SHOW_LOGO",
     "fca_colorway", "fca_marker_symbols", "light_marker_edge_color",
     "dark_marker_edge_color", "fca_template", "fca_slide_template",

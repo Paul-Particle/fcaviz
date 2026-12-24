@@ -51,17 +51,30 @@ gray = "#B7C1C8"
 light_blue_gray = "#BDCCD9"
 light_gray = "#D6DBDF"
 
+# Additions made to sit with the palette (not FCA brand colours). Checked for colour
+# vision deficiency: desaturated_blue is at least 11 CAM02-UCS delta-E from fca_blue,
+# highlight_blue, the greys and blue_black in normal vision, protanopia and deuteranopia.
+desaturated_blue = "#4B7095"    # a quieter fca_blue for a comparison item
+desaturated_green = "#728D74"   # comparison next to a green second item; never beside magenta_red
+illegal_orange = "#D07E41"      # last resort only
+illegal_violet = "#7B699E"      # last resort only; not with desaturated_blue (similar in protanopia)
+
 # Colour follows emphasis (Economist-style):
 # - highlight_blue is the first, main colour: the subject of the chart.
-# - The rest, items of the same kind that matter much less: a light grey (light_gray, gray).
-# - A comparison that still matters: fca_blue, a dark grey or black-ish (blue_black);
+# - The rest, items of the same kind that matter much less: a light grey (gray, light_gray).
+# - A comparison that still matters: desaturated_blue, a dark grey or black-ish (blue_black);
 #   greys to black can grade the items that are not highlighted.
-# - A clear second item of (nearly) equal importance: sand_yellow, sometimes green.
+# - A clear second item of (nearly) equal importance: sand_yellow, sometimes green
+#   (with desaturated_green as its comparison).
+# - A three-step scale whose midpoint has its own, equal meaning: highlight_blue, green,
+#   sand_yellow, or fca_colormap (its blue part, case by case all of it).
 # - magenta_red rarely, instead of yellow or green, for a negative connotation.
-# - Bars usually take one colour.
+# - Bars usually take one colour; four equally important ones take highlight_blue,
+#   fca_blue, very_dark_gray, gray.
 # - Technology associations: sand_yellow for solar, a blue for wind, magenta_red for nuclear.
 # The colorway below is the order for many equally important series. Past four or so,
-# try direct labels, small multiples or grouping before more colours.
+# try direct labels, small multiples, marker shapes or grouping before more colours;
+# the last three are a last resort.
 fca_colorway = [
     highlight_blue,
     fca_blue,
@@ -70,6 +83,9 @@ fca_colorway = [
     dark_gray,
     blue_black,
     magenta_red,
+    turquois,
+    illegal_orange,
+    illegal_violet,
 ]
 
 # Marker shapes cycled over scatter traces by both templates. Plotly's
@@ -634,15 +650,16 @@ def save_figure(fig, out_dir, stem: str, *, scale: int = 2) -> list[str]:
 # x/y are paper coords (0–1). xanchor="right" pins the right edge of the box.
 # Vertical spacing: ~0.11 per label at font_size=14 with fig_height≈520.
 
-def add_look_here_marker(fig, x, y, *, size: float = None,
-                         color: str = highlight_blue, **trace_kwargs) -> None:
+def add_look_here_marker(fig, x, y, *, size: float = None, color: str = highlight_blue,
+                         edge_color: str = light_marker_edge_color, **trace_kwargs) -> None:
     """Mark the point (x, y) with a large diamond, by default twice the template's marker size.
     Add it after the series traces; extra kwargs (e.g. row/col, xaxis) go to add_scatter."""
+    template_marker = fig.layout.template.data.scatter[0].marker
     if size is None:
-        size = 2 * fig.layout.template.data.scatter[0].marker.size
+        size = 2 * template_marker.size
     fig.add_scatter(x=[x], y=[y], mode="markers", showlegend=False, hoverinfo="skip",
                     marker=dict(symbol="diamond", size=size, color=color,
-                                line=dict(width=0)),
+                                line=dict(color=edge_color, width=template_marker.line.width)),
                     **trace_kwargs)
 
 

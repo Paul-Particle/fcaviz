@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.0
+
+Adds the colours the colour-by-emphasis rules call for.
+
+- **New colours that sit with the palette** (not brand colours): `desaturated_blue`
+  (#4B7095) for comparison items, `desaturated_green` (#728D74) for a comparison
+  next to a green second item, and the last-resort `illegal_orange` (#D07E41) and
+  `illegal_violet` (#7B699E).
+- **`fca_colorway` continues** with `turquois, illegal_orange, illegal_violet`, so
+  charts with eight to ten series no longer repeat colours.
+- **The look-here diamond has the template's white marker edge** (was edgeless);
+  `add_look_here_marker(..., edge_color=...)` changes it.
+- README: comparisons take `desaturated_blue` first, the blue-green-yellow
+  three-step scale, the four equal bar colours by name, and notes on colour vision deficiency.
+
 ## 0.3.0
 
 Changes the default look of existing charts: colour now follows emphasis.

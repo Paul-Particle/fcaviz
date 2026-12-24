@@ -37,9 +37,9 @@ released tag** (see [Releasing](#releasing) for the tag list):
 
 ```sh
 # pip — pinned to a tag
-pip install "git+https://github.com/Paul-Particle/fcaviz.git@v0.3.0"
+pip install "git+https://github.com/Paul-Particle/fcaviz.git@v0.4.0"
 # uv — pinned to a tag
-uv add "git+https://github.com/Paul-Particle/fcaviz.git@v0.3.0"
+uv add "git+https://github.com/Paul-Particle/fcaviz.git@v0.4.0"
 ```
 
 Add the `export` extra for static PNG/SVG output via `save_figure` (pulls Kaleido):
@@ -65,7 +65,7 @@ dependencies:
   - numpy
   - pip
   - pip:
-      - "fcaviz @ git+https://github.com/Paul-Particle/fcaviz.git@v0.3.0"
+      - "fcaviz @ git+https://github.com/Paul-Particle/fcaviz.git@v0.4.0"
       # for PNG/SVG export, use fcaviz[export] instead (pulls Kaleido)
 ```
 
@@ -76,6 +76,8 @@ same env — conda can overwrite pip-managed packages; put pip last.
 ## What you get
 
 - **Palette** — named brand colors (`fca_blue`, `highlight_blue`, `sand_yellow`, …),
+  four additions made to sit with them (`desaturated_blue`, `desaturated_green`,
+  `illegal_orange`, `illegal_violet`; see the guidance below),
   the discrete `fca_colorway` (highlight blue first, see the guidance below), the
   marker cycle `fca_marker_symbols` and the marker edge colours
   `light_marker_edge_color` / `dark_marker_edge_color`, all used by the templates.
@@ -105,18 +107,24 @@ Colour follows emphasis, in the way The Economist colours its charts.
   next depends on the effect needed and on how many colours are needed.
 - **The rest is light grey.** Items of the same kind that matter much less take
   `light_gray` or `gray`.
-- **A comparison that still matters** takes `fca_blue`, a dark grey (`dark_gray`) or
-  the darkest black-ish (`blue_black`). Greys to black can grade the items that are
-  not highlighted.
+- **A comparison that still matters** takes `desaturated_blue` (a quieter
+  `fca_blue`), a dark grey (`very_dark_gray`, `dark_gray`) or the darkest black-ish
+  (`blue_black`). Greys to black can grade the items that are not highlighted;
+  `desaturated_blue`, a grey "rest" and black-ish can be combined.
 - **A clear second item** of (nearly) equal importance takes `sand_yellow`,
   sometimes `green`, with greys or black-ish in between for items of less interest.
+  Next to a green second item, a comparison can take `desaturated_green`.
+- **A midpoint with its own meaning.** A three-step scale whose middle step is as
+  meaningful and salient as its ends goes `highlight_blue, green, sand_yellow`, or
+  uses `fca_colormap` (its blue part, case by case all of it).
 - **Red rarely.** `magenta_red` replaces yellow or green when the item has a
   negative connotation; green to red can then fit.
 - **Bars usually take one colour.** If every bar is equally important and needs its
-  own colour: `highlight_blue, fca_blue`, a dark grey or black-ish, a light grey.
+  own colour: `highlight_blue, fca_blue, very_dark_gray, gray`.
 - **Many equally important series** follow the default cycle `fca_colorway`:
   `highlight_blue, fca_blue, sand_yellow, green, dark_gray, blue_black,
-  magenta_red`. Before reaching past four, try direct labels, small multiples,
+  magenta_red`, then, only if absolutely needed, `turquois, illegal_orange,
+  illegal_violet`. Before reaching past four, try direct labels, small multiples,
   marker shapes or grouping.
 - **Technology associations:** `sand_yellow` for solar, a blue for wind,
   `magenta_red` for nuclear.
@@ -125,7 +133,13 @@ Colour follows emphasis, in the way The Economist colours its charts.
   for larger markers). The templates default to white edges, which suit blues and
   greys. When yellow (sometimes green) markers are present, use black-ish edges:
   `fig.update_traces(marker_line_color=dark_marker_edge_color, selector=dict(type="scatter"))`.
-  Unfilled circles are fine.
+  Unfilled circles are fine. The look-here diamond gets the same edge.
+- **Colour vision deficiency.** `green` and `sand_yellow` look alike with
+  deuteranopia, so give them different marker shapes as well.
+  `desaturated_blue` sits between `fca_blue` and the dark greys: put at most one of
+  those near it, and don't use it for thin lines next to `dark_gray`. Keep
+  `desaturated_green` away from `magenta_red` and `illegal_violet` away from
+  `desaturated_blue`.
 - **One continuous colormap.** Wherever a colormap is needed, use `fca_colormap`
   (the templates' default) or `sample_fca_colormap(n)`; similar-looking colormaps
   from other libraries are not a substitute, diverging data included.
