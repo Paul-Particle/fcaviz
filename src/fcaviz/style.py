@@ -80,7 +80,7 @@ fca_colorway = [
     fca_blue,
     sand_yellow,
     green,
-    dark_gray,
+    gray,
     blue_black,
     magenta_red,
     turquois,
@@ -652,11 +652,11 @@ def save_figure(fig, out_dir, stem: str, *, scale: int = 2) -> list[str]:
 
 def add_look_here_marker(fig, x, y, *, size: float = None, color: str = highlight_blue,
                          edge_color: str = light_marker_edge_color, **trace_kwargs) -> None:
-    """Mark the point (x, y) with a large diamond, by default twice the template's marker size.
+    """Mark the point (x, y) with a large diamond, by default 1.3 times the template's marker size.
     Add it after the series traces; extra kwargs (e.g. row/col, xaxis) go to add_scatter."""
     template_marker = fig.layout.template.data.scatter[0].marker
     if size is None:
-        size = 2 * template_marker.size
+        size = 1.3 * template_marker.size
     fig.add_scatter(x=[x], y=[y], mode="markers", showlegend=False, hoverinfo="skip",
                     marker=dict(symbol="diamond", size=size, color=color,
                                 line=dict(color=edge_color, width=template_marker.line.width)),

@@ -108,7 +108,7 @@ Colour follows emphasis, in the way The Economist colours its charts.
 - **The rest is light grey.** Items of the same kind that matter much less take
   `light_gray` or `gray`.
 - **A comparison that still matters** takes `desaturated_blue` (a quieter
-  `fca_blue`), a dark grey (`very_dark_gray`, `dark_gray`) or the darkest black-ish
+  `fca_blue`), a dark grey (`very_dark_gray`) or the darkest black-ish
   (`blue_black`). Greys to black can grade the items that are not highlighted;
   `desaturated_blue`, a grey "rest" and black-ish can be combined.
 - **A clear second item** of (nearly) equal importance takes `sand_yellow`,
@@ -122,7 +122,7 @@ Colour follows emphasis, in the way The Economist colours its charts.
 - **Bars usually take one colour.** If every bar is equally important and needs its
   own colour: `highlight_blue, fca_blue, very_dark_gray, gray`.
 - **Many equally important series** follow the default cycle `fca_colorway`:
-  `highlight_blue, fca_blue, sand_yellow, green, dark_gray, blue_black,
+  `highlight_blue, fca_blue, sand_yellow, green, gray, blue_black,
   magenta_red`, then, only if absolutely needed, `turquois, illegal_orange,
   illegal_violet`. Before reaching past four, try direct labels, small multiples,
   marker shapes or grouping.
